@@ -1,0 +1,124 @@
+** start of index.html **
+
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="styles.css">
+
+  </head>
+
+  <body>
+    <main>
+      <h1 class="title">É palindromo?</h1>
+      <div class = "palindrome-div-input">
+        <input id = "text-input" value="" type="text">
+        <button id = "check-btn" class="palindrome-div-input">Checar</button>
+        <div id = "result">
+        </div>
+      </div>
+    </main>
+  </body>
+  <script src="script.js"></script>
+</html>
+
+** end of index.html **
+
+** start of styles.css **
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+
+}
+
+body {
+  font-family: Verdana, Geneva, Tahoma, sans-serif; 
+  background-color: #0a0a23;
+  color: white;
+}
+
+.title {
+  font-size: 2.5rem;
+  text-align: center;
+  padding: 16px 0;
+  margin-bottom: 16px;
+}
+
+.palindrome-div-input {
+  width: min(100vw, 450px);
+  min-height: 100px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  background-color: white;
+  padding: 16px;
+ margin: 10px auto; 
+box-shadow:   -6px 0 0 0 orange,
+                 6px 0 0 0 orange,
+                 0 -6px 0 0 orange,
+                 0 6px 0 0 orange;
+}
+
+#result {
+  color: black;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+
+** end of styles.css **
+
+** start of script.js **
+
+const checkBtn = document.getElementById("check-btn")
+const textInput = document.getElementById("text-input")
+const result = document.getElementById("result")
+
+function checkPalindrome(input){
+  let input_formatado = input.toLowerCase().replace(/[^a-zA-Z0-9]/g, '');
+  let right = input_formatado.length-1;
+  let left = 0;
+
+  /*
+  Compara o final e o início de forma simultânea até encontrar um caracter que é diferente (return false), caso não encontre (return true)
+  */
+  while(left <= right){
+    if(input_formatado[left] != input_formatado[right]){
+      return false;
+    }
+    left++;
+    right--;
+  }
+
+  return true;
+}
+
+textInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") {
+    e.preventDefault(); // evita que recarregue a página
+    checkBtn.click();
+  }
+});
+
+checkBtn.addEventListener('click', (e) =>{
+  e.preventDefault()// evita que recarregue a página
+  const txtValue = textInput.value
+
+  if(!txtValue){//Se estiver vazio 
+    alert('Please input a value');
+    return;
+  }
+
+  result.textContent = checkPalindrome(txtValue) ? `${txtValue} is a palindrome` : `${txtValue} is not a palindrome`;
+  console.log(result.textContent);
+  textInput.value = '';//Limpa o input do texto
+})
+
+** end of script.js **
+
